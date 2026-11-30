@@ -24,18 +24,7 @@ struct Matrix2d
         return (a*d)-(b*c); 
     }
 
-    Matrix2d inv()
-    {
-        double a = this->v1.x, b = this->v2.x, c = this->v1.y, d = this->v2.y; 
-        if (abs(this->det()) <= 1e-8)
-        {
-            throw std::invalid_argument("The Detminant is zero. There this matrix has no inverse!"); 
-        }
-
-        double det_mat = this->det();
-        return (1.0/det_mat)*Matrix2d(d,-c,-b,a); 
-        
-    }
+    Matrix2d inv(); 
 }; 
 
 struct Wall 
@@ -86,5 +75,21 @@ Vector2d ray_segment_intersection(Vector2d player, Vector2d direction, Wall wall
 std::optional<Vector2d> is_point_of_intersection_valid(Vector2d player, Vector2d direction, Wall wall)
 {
     Vector2d result = ray_segment_intersection(player,direction,wall); 
-    return (result.x >=0.0 && result.x<1.0 && result.y>=0.0)? false: result; 
+    if((result.x >=0.0 && result.x<=1.0) && result.y>=0.0)
+        return result; 
+    else
+        return Vector2d(0.0,0.0); 
 }
+
+   Matrix2d Matrix2d::inv()
+    {
+        double a = this->v1.x, b = this->v2.x, c = this->v1.y, d = this->v2.y; 
+        if (abs(this->det()) <= 1e-8)
+        {
+            throw std::invalid_argument("The Detminant is zero. There this matrix has no inverse!"); 
+        }
+
+        double det_mat = this->det();
+        return (1.0/det_mat)*Matrix2d(d,-b,-c,a); 
+        
+    }
